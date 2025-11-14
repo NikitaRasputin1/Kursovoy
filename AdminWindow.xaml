@@ -1,0 +1,437 @@
+﻿<Window x:Class="Kursovoy.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Kursovoy"
+        mc:Ignorable="d"
+        Title="Админ панель"
+        Height="700" Width="1260"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        Background="{DynamicResource BrushBackground}"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="BrushPrimary" Color="#FF9E5A"/>
+        <SolidColorBrush x:Key="BrushPrimaryDark" Color="#E67E22"/>
+        <SolidColorBrush x:Key="BrushPrimaryLight" Color="#FFF1E6"/>
+        <SolidColorBrush x:Key="BrushBackground" Color="#FFF9F4"/>
+        <SolidColorBrush x:Key="BrushSurface" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="BrushSurfaceAlt" Color="#FFF3E9"/>
+        <SolidColorBrush x:Key="BrushBorder" Color="#FFDCC3"/>
+        <SolidColorBrush x:Key="BrushText" Color="#2E2B28"/>
+        <SolidColorBrush x:Key="BrushTextSecondary" Color="#7A736E"/>
+        <SolidColorBrush x:Key="BrushSelection" Color="#FFE6CF"/>
+        <SolidColorBrush x:Key="BrushDanger" Color="#E53935"/>
+        <SolidColorBrush x:Key="BrushDangerDark" Color="#C62828"/>
+
+        <CornerRadius x:Key="CornerRadiusBase">8</CornerRadius>
+
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Background" Value="{DynamicResource BrushPrimary}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BrushPrimaryDark}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd"
+                                CornerRadius="{StaticResource CornerRadiusBase}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#FFAD6E"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource BrushPrimaryDark}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.6"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DangerGhostButton" TargetType="Button">
+            <Setter Property="Margin" Value="8,0,0,0"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="MinWidth" Value="110"/>
+            <Setter Property="Foreground" Value="{DynamicResource BrushDanger}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BrushDanger}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="ToolTip" Value="Выйти из аккаунта"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd"
+                                CornerRadius="{StaticResource CornerRadiusBase}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource BrushDanger}"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource BrushDangerDark}"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Background" Value="{DynamicResource BrushSurface}"/>
+            <Setter Property="Foreground" Value="{DynamicResource BrushText}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BrushBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style TargetType="PasswordBox">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Background" Value="{DynamicResource BrushSurface}"/>
+            <Setter Property="Foreground" Value="{DynamicResource BrushText}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BrushBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="10,2"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Background" Value="{DynamicResource BrushSurface}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BrushBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="{DynamicResource BrushText}"/>
+        </Style>
+
+        <Style TargetType="DatePicker">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Height" Value="32"/>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="Background" Value="{DynamicResource BrushSurface}"/>
+            <Setter Property="Foreground" Value="{DynamicResource BrushText}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BrushBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="{DynamicResource BrushSurfaceAlt}"/>
+            <Setter Property="AlternationCount" Value="2"/>
+            <Setter Property="GridLinesVisibility" Value="None"/>
+            <Setter Property="HeadersVisibility" Value="All"/>
+            <Setter Property="RowHeaderWidth" Value="0"/>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{DynamicResource BrushPrimaryLight}"/>
+            <Setter Property="Foreground" Value="{DynamicResource BrushText}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BrushBorder}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="Padding" Value="8"/>
+        </Style>
+        <Style TargetType="DataGridRow">
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FFF7EF"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource BrushSelection}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource BrushPrimary}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" CornerRadius="12" Padding="16">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FFB777" Offset="0"/>
+                    <GradientStop Color="#FF9E5A" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <DockPanel LastChildFill="True">
+                <Button DockPanel.Dock="Right" Style="{StaticResource DangerGhostButton}"
+                        Content="⎋ Выйти" Click="Exit_Click" />
+                <TextBlock Text="🏨" FontSize="24" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                <StackPanel>
+                    <TextBlock Text="Админ-панель" Foreground="White" FontSize="20" FontWeight="SemiBold"/>
+                    <TextBlock Text="Управление гостиницей" Foreground="#FFFC" FontSize="12"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="1" Margin="0,12,0,0" Padding="10" CornerRadius="12"
+                Background="{DynamicResource BrushSurface}" BorderBrush="{DynamicResource BrushBorder}" BorderThickness="1">
+            <TabControl>
+
+                <!-- Пользователи -->
+                <TabItem Header="Пользователи">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="220" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Форма ввода -->
+                        <StackPanel Orientation="Horizontal" Grid.Column="0" Grid.Row="0" Margin="0,0,0,10">
+                            <TextBox x:Name="TbUsername" Width="170" Tag="Имя пользователя"/>
+                            <PasswordBox x:Name="PbPassword" Width="170"/>
+                            <ComboBox x:Name="CbRole" Width="150">
+                                <ComboBoxItem Content="Admin"/>
+                                <ComboBoxItem Content="Employee"/>
+                            </ComboBox>
+                            <Button Content="Добавить" Width="120" Height="34" Click="AddUser_Click"/>
+                            <Button Content="Изменить выбранного" Width="160" Height="34" Click="EditUser_Click"/>
+                        </StackPanel>
+
+                        <!-- DataGrid -->
+                        <DataGrid x:Name="UsersDataGrid" Grid.Column="0" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding UserID}" Width="60" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Имя пользователя" Binding="{Binding Username}" Width="*"/>
+                                <DataGridTextColumn Header="Пароль" Binding="{Binding PasswordHash}" Width="180"/>
+                                <DataGridTextColumn Header="Роль" Binding="{Binding Role}" Width="150"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <!-- Кнопки -->
+                        <StackPanel Grid.Column="0" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="Удалить" Width="120" Height="34" Click="DeleteUser_Click" Background="{DynamicResource BrushDanger}" BorderBrush="#C62828"/>
+                            <Button Content="Сохранить" Width="120" Height="34" Click="SaveUser_Click"/>
+                        </StackPanel>
+
+                        <!-- Поиск справа -->
+                        <StackPanel Grid.Column="1" Grid.RowSpan="3" Margin="10,0,0,0">
+                            <TextBlock Text="Поиск по пользователям" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <TextBox x:Name="TbUserSearch" Width="200" Height="30" TextChanged="TbUserSearch_TextChanged" />
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+
+                <!-- Комнаты -->
+                <TabItem Header="Комнаты">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="220" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Форма -->
+                        <StackPanel Orientation="Horizontal" Grid.Column="0" Grid.Row="0" Margin="0,0,0,10">
+                            <TextBox x:Name="TbRoomNumber" Width="120" Tag="Номер"/>
+                            <ComboBox x:Name="CbRoomType" Width="170" DisplayMemberPath="TypeName" SelectedValuePath="RoomTypeID"/>
+                            <Button Content="Добавить" Width="120" Height="34" Click="AddRoom_Click"/>
+                            <Button Content="Изменить выбранную" Width="160" Height="34" Click="EditRoom_Click"/>
+                        </StackPanel>
+
+                        <DataGrid x:Name="RoomsDataGrid" Grid.Column="0" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding RoomID}" Width="60"/>
+                                <DataGridTextColumn Header="Номер" Binding="{Binding RoomNumber}" Width="120"/>
+                                <DataGridTextColumn Header="Тип ID" Binding="{Binding RoomTypeID}" Width="120"/>
+                                <DataGridTextColumn Header="Тип" Binding="{Binding TypeName}" Width="200" IsReadOnly="True"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <StackPanel Grid.Column="0" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="Удалить" Width="120" Height="34" Click="DeleteRoom_Click" Background="{DynamicResource BrushDanger}" BorderBrush="#C62828"/>
+                            <Button Content="Сохранить" Width="120" Height="34" Click="SaveRoom_Click"/>
+                        </StackPanel>
+
+                        <!-- Поиск -->
+                        <StackPanel Grid.Column="1" Grid.RowSpan="3" Margin="10,0,0,0">
+                            <TextBlock Text="Поиск по комнатам" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <TextBox x:Name="TbRoomSearch" Width="200" Height="30" TextChanged="TbRoomSearch_TextChanged"/>
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+
+                <!-- Типы комнат -->
+                <TabItem Header="Типы комнат">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="220" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Orientation="Horizontal" Grid.Column="0" Grid.Row="0" Margin="0,0,0,10">
+                            <TextBox x:Name="TbTypeName" Width="180" Tag="Название"/>
+                            <TextBox x:Name="TbTypeDescription" Width="300" Tag="Описание"/>
+                            <TextBox x:Name="TbTypePrice" Width="140" Tag="Цена за ночь"/>
+                            <Button Content="Добавить" Width="120" Height="34" Click="AddRoomType_Click"/>
+                            <Button Content="Изменить выбранный" Width="160" Height="34" Click="EditRoomType_Click"/>
+                        </StackPanel>
+
+                        <DataGrid x:Name="RoomTypesDataGrid" Grid.Column="0" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding RoomTypeID}" Width="60" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Название" Binding="{Binding TypeName}" Width="200"/>
+                                <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="*"/>
+                                <DataGridTextColumn Header="Цена за ночь" Binding="{Binding PricePerNight}" Width="160"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <StackPanel Grid.Column="0" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="Удалить" Width="120" Height="34" Click="DeleteRoomType_Click" Background="{DynamicResource BrushDanger}" BorderBrush="#C62828"/>
+                            <Button Content="Сохранить" Width="120" Height="34" Click="SaveRoomType_Click"/>
+                        </StackPanel>
+
+                        <!-- Поиск -->
+                        <StackPanel Grid.Column="1" Grid.RowSpan="3" Margin="10,0,0,0">
+                            <TextBlock Text="Поиск по типам комнат" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <TextBox x:Name="TbRoomTypeSearch" Width="200" Height="30" TextChanged="TbRoomTypeSearch_TextChanged"/>
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+
+                <!-- Бронирования -->
+                <TabItem Header="Бронирования">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="220" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Orientation="Horizontal" Grid.Column="0" Grid.Row="0" Margin="0,0,0,10">
+                            <ComboBox x:Name="CbBookingUser" Width="180" DisplayMemberPath="Username" SelectedValuePath="UserID"/>
+                            <ComboBox x:Name="CbBookingRoom" Width="120" DisplayMemberPath="RoomNumber" SelectedValuePath="RoomID"/>
+                            <TextBox x:Name="TbGuestName" Width="200" Tag="Имя гостя"/>
+                            <DatePicker x:Name="DpCheckInDate" Width="160"/>
+                            <DatePicker x:Name="DpCheckOutDate" Width="160"/>
+                            <Button Content="Добавить" Width="120" Height="34" Click="AddBooking_Click"/>
+                            <Button Content="Изменить выбранное" Width="160" Height="34" Click="EditBooking_Click"/>
+                        </StackPanel>
+
+                        <DataGrid x:Name="BookingsDataGrid" Grid.Column="0" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding BookingID}" Width="60"/>
+                                <DataGridTextColumn Header="Пользователь" Binding="{Binding Username}" Width="180"/>
+                                <DataGridTextColumn Header="Комната" Binding="{Binding RoomNumber}" Width="120"/>
+                                <DataGridTextColumn Header="Гость" Binding="{Binding GuestName}" Width="200"/>
+                                <DataGridTextColumn Header="Заезд" Binding="{Binding CheckInDate, StringFormat=d}" Width="140"/>
+                                <DataGridTextColumn Header="Выезд" Binding="{Binding CheckOutDate, StringFormat=d}" Width="140"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <StackPanel Grid.Column="0" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="Удалить" Width="120" Height="34" Click="DeleteBooking_Click" Background="{DynamicResource BrushDanger}" BorderBrush="#C62828"/>
+                            <Button Content="Сохранить" Width="120" Height="34" Click="SaveBooking_Click"/>
+                        </StackPanel>
+
+                        <!-- Поиск -->
+                        <StackPanel Grid.Column="1" Grid.RowSpan="3" Margin="10,0,0,0">
+                            <TextBlock Text="Поиск по бронированиям" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <TextBox x:Name="TbBookingSearch" Width="200" Height="30" TextChanged="TbBookingSearch_TextChanged"/>
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+
+                <!-- Оплаты -->
+                <TabItem Header="Оплаты">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="220" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Orientation="Horizontal" Grid.Column="0" Grid.Row="0" Margin="0,0,0,10">
+                            <ComboBox x:Name="CbPaymentBooking" Width="180" DisplayMemberPath="BookingID" SelectedValuePath="BookingID"/>
+                            <DatePicker x:Name="DpPaymentDate" Width="160"/>
+                            <TextBox x:Name="TbAmount" Width="140" Tag="Сумма"/>
+                            <TextBox x:Name="TbPaymentMethod" Width="180" Tag="Способ оплаты"/>
+                            <Button Content="Добавить" Width="120" Height="34" Click="AddPayment_Click"/>
+                            <Button Content="Изменить выбранную" Width="160" Height="34" Click="EditPayment_Click"/>
+                        </StackPanel>
+
+                        <DataGrid x:Name="PaymentsDataGrid" Grid.Column="0" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID оплаты" Binding="{Binding PaymentID}" Width="80" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="ID брони" Binding="{Binding BookingID}" Width="120"/>
+                                <DataGridTextColumn Header="Дата оплаты" Binding="{Binding PaymentDate, StringFormat=g}" Width="180"/>
+                                <DataGridTextColumn Header="Сумма" Binding="{Binding Amount}" Width="140"/>
+                                <DataGridTextColumn Header="Метод оплаты" Binding="{Binding PaymentMethod}" Width="200"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <StackPanel Grid.Column="0" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="Удалить" Width="120" Height="34" Click="DeletePayment_Click" Background="{DynamicResource BrushDanger}" BorderBrush="#C62828"/>
+                            <Button Content="Сохранить" Width="120" Height="34" Click="SavePayment_Click"/>
+                        </StackPanel>
+
+                        <!-- Поиск -->
+                        <StackPanel Grid.Column="1" Grid.RowSpan="3" Margin="10,0,0,0">
+                            <TextBlock Text="Поиск по оплатам" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <TextBox x:Name="TbPaymentSearch" Width="200" Height="30" TextChanged="TbPaymentSearch_TextChanged"/>
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+
+            </TabControl>
+        </Border>
+    </Grid>
+</Window>

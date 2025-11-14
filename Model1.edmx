@@ -1,0 +1,341 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище user150_dbModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="G_Bookings">
+          <Key>
+            <PropertyRef Name="BookingID" />
+          </Key>
+          <Property Name="BookingID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserID" Type="int" Nullable="false" />
+          <Property Name="RoomID" Type="int" Nullable="false" />
+          <Property Name="GuestName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="CheckInDate" Type="date" Nullable="false" />
+          <Property Name="CheckOutDate" Type="date" Nullable="false" />
+          <Property Name="BookingDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="G_Payments">
+          <Key>
+            <PropertyRef Name="PaymentID" />
+          </Key>
+          <Property Name="PaymentID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BookingID" Type="int" Nullable="false" />
+          <Property Name="PaymentDate" Type="datetime" Nullable="false" />
+          <Property Name="Amount" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="PaymentMethod" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="G_Rooms">
+          <Key>
+            <PropertyRef Name="RoomID" />
+          </Key>
+          <Property Name="RoomID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RoomNumber" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="RoomTypeID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="G_RoomTypes">
+          <Key>
+            <PropertyRef Name="RoomTypeID" />
+          </Key>
+          <Property Name="RoomTypeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TypeName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="255" />
+          <Property Name="PricePerNight" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="G_Users">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Username" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="PasswordHash" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Role" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__G_Booking__RoomI__1C5231C2">
+          <End Role="G_Rooms" Type="Self.G_Rooms" Multiplicity="1" />
+          <End Role="G_Bookings" Type="Self.G_Bookings" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="G_Rooms">
+              <PropertyRef Name="RoomID" />
+            </Principal>
+            <Dependent Role="G_Bookings">
+              <PropertyRef Name="RoomID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__G_Booking__UserI__1B5E0D89">
+          <End Role="G_Users" Type="Self.G_Users" Multiplicity="1" />
+          <End Role="G_Bookings" Type="Self.G_Bookings" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="G_Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="G_Bookings">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__G_Payment__Booki__2022C2A6">
+          <End Role="G_Bookings" Type="Self.G_Bookings" Multiplicity="1" />
+          <End Role="G_Payments" Type="Self.G_Payments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="G_Bookings">
+              <PropertyRef Name="BookingID" />
+            </Principal>
+            <Dependent Role="G_Payments">
+              <PropertyRef Name="BookingID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__G_Rooms__RoomTyp__178D7CA5">
+          <End Role="G_RoomTypes" Type="Self.G_RoomTypes" Multiplicity="1" />
+          <End Role="G_Rooms" Type="Self.G_Rooms" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="G_RoomTypes">
+              <PropertyRef Name="RoomTypeID" />
+            </Principal>
+            <Dependent Role="G_Rooms">
+              <PropertyRef Name="RoomTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище user150_dbModelContainer">
+          <EntitySet Name="G_Bookings" EntityType="Self.G_Bookings" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="G_Payments" EntityType="Self.G_Payments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="G_Rooms" EntityType="Self.G_Rooms" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="G_RoomTypes" EntityType="Self.G_RoomTypes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="G_Users" EntityType="Self.G_Users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__G_Booking__RoomI__1C5231C2" Association="Self.FK__G_Booking__RoomI__1C5231C2">
+            <End Role="G_Rooms" EntitySet="G_Rooms" />
+            <End Role="G_Bookings" EntitySet="G_Bookings" />
+          </AssociationSet>
+          <AssociationSet Name="FK__G_Booking__UserI__1B5E0D89" Association="Self.FK__G_Booking__UserI__1B5E0D89">
+            <End Role="G_Users" EntitySet="G_Users" />
+            <End Role="G_Bookings" EntitySet="G_Bookings" />
+          </AssociationSet>
+          <AssociationSet Name="FK__G_Payment__Booki__2022C2A6" Association="Self.FK__G_Payment__Booki__2022C2A6">
+            <End Role="G_Bookings" EntitySet="G_Bookings" />
+            <End Role="G_Payments" EntitySet="G_Payments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__G_Rooms__RoomTyp__178D7CA5" Association="Self.FK__G_Rooms__RoomTyp__178D7CA5">
+            <End Role="G_RoomTypes" EntitySet="G_RoomTypes" />
+            <End Role="G_Rooms" EntitySet="G_Rooms" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="user150_dbModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="G_Bookings">
+          <Key>
+            <PropertyRef Name="BookingID" />
+          </Key>
+          <Property Name="BookingID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserID" Type="Int32" Nullable="false" />
+          <Property Name="RoomID" Type="Int32" Nullable="false" />
+          <Property Name="GuestName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CheckInDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="CheckOutDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="BookingDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="G_Rooms" Relationship="Self.FK__G_Booking__RoomI__1C5231C2" FromRole="G_Bookings" ToRole="G_Rooms" />
+          <NavigationProperty Name="G_Users" Relationship="Self.FK__G_Booking__UserI__1B5E0D89" FromRole="G_Bookings" ToRole="G_Users" />
+          <NavigationProperty Name="G_Payments" Relationship="Self.FK__G_Payment__Booki__2022C2A6" FromRole="G_Bookings" ToRole="G_Payments" />
+        </EntityType>
+        <EntityType Name="G_Payments">
+          <Key>
+            <PropertyRef Name="PaymentID" />
+          </Key>
+          <Property Name="PaymentID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BookingID" Type="Int32" Nullable="false" />
+          <Property Name="PaymentDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Amount" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="PaymentMethod" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="G_Bookings" Relationship="Self.FK__G_Payment__Booki__2022C2A6" FromRole="G_Payments" ToRole="G_Bookings" />
+        </EntityType>
+        <EntityType Name="G_Rooms">
+          <Key>
+            <PropertyRef Name="RoomID" />
+          </Key>
+          <Property Name="RoomID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RoomNumber" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="RoomTypeID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="G_Bookings" Relationship="Self.FK__G_Booking__RoomI__1C5231C2" FromRole="G_Rooms" ToRole="G_Bookings" />
+          <NavigationProperty Name="G_RoomTypes" Relationship="Self.FK__G_Rooms__RoomTyp__178D7CA5" FromRole="G_Rooms" ToRole="G_RoomTypes" />
+        </EntityType>
+        <EntityType Name="G_RoomTypes">
+          <Key>
+            <PropertyRef Name="RoomTypeID" />
+          </Key>
+          <Property Name="RoomTypeID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="PricePerNight" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <NavigationProperty Name="G_Rooms" Relationship="Self.FK__G_Rooms__RoomTyp__178D7CA5" FromRole="G_RoomTypes" ToRole="G_Rooms" />
+        </EntityType>
+        <EntityType Name="G_Users">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Username" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PasswordHash" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Role" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="G_Bookings" Relationship="Self.FK__G_Booking__UserI__1B5E0D89" FromRole="G_Users" ToRole="G_Bookings" />
+        </EntityType>
+        <Association Name="FK__G_Booking__RoomI__1C5231C2">
+          <End Role="G_Rooms" Type="Self.G_Rooms" Multiplicity="1" />
+          <End Role="G_Bookings" Type="Self.G_Bookings" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="G_Rooms">
+              <PropertyRef Name="RoomID" />
+            </Principal>
+            <Dependent Role="G_Bookings">
+              <PropertyRef Name="RoomID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__G_Booking__UserI__1B5E0D89">
+          <End Role="G_Users" Type="Self.G_Users" Multiplicity="1" />
+          <End Role="G_Bookings" Type="Self.G_Bookings" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="G_Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="G_Bookings">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__G_Payment__Booki__2022C2A6">
+          <End Role="G_Bookings" Type="Self.G_Bookings" Multiplicity="1" />
+          <End Role="G_Payments" Type="Self.G_Payments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="G_Bookings">
+              <PropertyRef Name="BookingID" />
+            </Principal>
+            <Dependent Role="G_Payments">
+              <PropertyRef Name="BookingID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__G_Rooms__RoomTyp__178D7CA5">
+          <End Role="G_RoomTypes" Type="Self.G_RoomTypes" Multiplicity="1" />
+          <End Role="G_Rooms" Type="Self.G_Rooms" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="G_RoomTypes">
+              <PropertyRef Name="RoomTypeID" />
+            </Principal>
+            <Dependent Role="G_Rooms">
+              <PropertyRef Name="RoomTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="user150_dbEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="G_Bookings" EntityType="Self.G_Bookings" />
+          <EntitySet Name="G_Payments" EntityType="Self.G_Payments" />
+          <EntitySet Name="G_Rooms" EntityType="Self.G_Rooms" />
+          <EntitySet Name="G_RoomTypes" EntityType="Self.G_RoomTypes" />
+          <EntitySet Name="G_Users" EntityType="Self.G_Users" />
+          <AssociationSet Name="FK__G_Booking__RoomI__1C5231C2" Association="Self.FK__G_Booking__RoomI__1C5231C2">
+            <End Role="G_Rooms" EntitySet="G_Rooms" />
+            <End Role="G_Bookings" EntitySet="G_Bookings" />
+          </AssociationSet>
+          <AssociationSet Name="FK__G_Booking__UserI__1B5E0D89" Association="Self.FK__G_Booking__UserI__1B5E0D89">
+            <End Role="G_Users" EntitySet="G_Users" />
+            <End Role="G_Bookings" EntitySet="G_Bookings" />
+          </AssociationSet>
+          <AssociationSet Name="FK__G_Payment__Booki__2022C2A6" Association="Self.FK__G_Payment__Booki__2022C2A6">
+            <End Role="G_Bookings" EntitySet="G_Bookings" />
+            <End Role="G_Payments" EntitySet="G_Payments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__G_Rooms__RoomTyp__178D7CA5" Association="Self.FK__G_Rooms__RoomTyp__178D7CA5">
+            <End Role="G_RoomTypes" EntitySet="G_RoomTypes" />
+            <End Role="G_Rooms" EntitySet="G_Rooms" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище user150_dbModelContainer" CdmEntityContainer="user150_dbEntities">
+          <EntitySetMapping Name="G_Bookings">
+            <EntityTypeMapping TypeName="user150_dbModel.G_Bookings">
+              <MappingFragment StoreEntitySet="G_Bookings">
+                <ScalarProperty Name="BookingID" ColumnName="BookingID" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="RoomID" ColumnName="RoomID" />
+                <ScalarProperty Name="GuestName" ColumnName="GuestName" />
+                <ScalarProperty Name="CheckInDate" ColumnName="CheckInDate" />
+                <ScalarProperty Name="CheckOutDate" ColumnName="CheckOutDate" />
+                <ScalarProperty Name="BookingDate" ColumnName="BookingDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="G_Payments">
+            <EntityTypeMapping TypeName="user150_dbModel.G_Payments">
+              <MappingFragment StoreEntitySet="G_Payments">
+                <ScalarProperty Name="PaymentID" ColumnName="PaymentID" />
+                <ScalarProperty Name="BookingID" ColumnName="BookingID" />
+                <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="PaymentMethod" ColumnName="PaymentMethod" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="G_Rooms">
+            <EntityTypeMapping TypeName="user150_dbModel.G_Rooms">
+              <MappingFragment StoreEntitySet="G_Rooms">
+                <ScalarProperty Name="RoomID" ColumnName="RoomID" />
+                <ScalarProperty Name="RoomNumber" ColumnName="RoomNumber" />
+                <ScalarProperty Name="RoomTypeID" ColumnName="RoomTypeID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="G_RoomTypes">
+            <EntityTypeMapping TypeName="user150_dbModel.G_RoomTypes">
+              <MappingFragment StoreEntitySet="G_RoomTypes">
+                <ScalarProperty Name="RoomTypeID" ColumnName="RoomTypeID" />
+                <ScalarProperty Name="TypeName" ColumnName="TypeName" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="PricePerNight" ColumnName="PricePerNight" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="G_Users">
+            <EntityTypeMapping TypeName="user150_dbModel.G_Users">
+              <MappingFragment StoreEntitySet="G_Users">
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+                <ScalarProperty Name="Role" ColumnName="Role" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
